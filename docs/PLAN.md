@@ -261,6 +261,9 @@ separate from that manual acceptance.
 2026-10-27: the sync-side scaffolding (sync #10 and #11) was removed again
 at Jamie's ask, to keep the stack hobby-sized; `docs/SUBSCRIBERS.md` keeps
 the shape, and the first real subscriber comes back as its own PR.
+2026-11-29: the two destination halves still open, Librarian #98 and
+registry #61, were closed as superseded on Jamie's line: nothing calls
+them. Their branches stay.
 
 Rules on the bus that start work, replacing nudges and clocks one hop at a
 time, each behind its flows row:
