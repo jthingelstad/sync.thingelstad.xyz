@@ -44,7 +44,7 @@ test('independent branches get independent first handoffs and readable schedules
   assert.deepEqual(note.steps.map((s) => s.hop), [11, 20]);
   assert.deepEqual(note.steps[0].waiting, ['thingy']);
   assert.deepEqual(note.steps[1].waiting, []);
-  assert.equal(note.steps[0].next, 'Recorded schedule: 05:00 on the Mac (photo descriptions and summaries) and 06:17 on GitHub (the pull; 07:17 in summer) (US Central). Dagu run-librarian-daily-round: no run reported yet.');
+  assert.equal(note.steps[0].next, 'Recorded schedule: 05:00 on the Mac (photo descriptions and summaries), which then starts the pull on GitHub; GitHub\'s own 06:17 clock (07:17 in summer) is the fallback (US Central). Dagu run-librarian-daily-round: no run reported yet.');
   assert.equal(note.steps[1].state, 'late');
   assert.match(note.steps[1].detail, /past its expected wait/);
   assert.equal(note.steps[1].next, 'This connection is read on demand.');

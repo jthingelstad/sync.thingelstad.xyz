@@ -1,7 +1,7 @@
 {
   "$comment": "The data flows between Jamie's systems: every hop content takes, who owns each field, and what watches each hop today. This file is the contract; shared/flows.html is rendered from it by `node shared/build-flows.mjs`. A hop is a row here before it is code anywhere. Times are America/Chicago unless a cron says otherwise.",
   "version": 1,
-  "updated": "2026-11-02",
+  "updated": "2026-12-03",
   "kinds": {
     "issue": "a Weekly Thing issue",
     "post": "a blog post on www.thingelstad.com",
@@ -365,10 +365,10 @@
         "alt"
       ],
       "moves": "Every post and page, with categories and alt as micro.blog holds them.",
-      "mechanism": "library.py round --only blog, on GitHub (06:17 CST, 07:17 CDT). On the Mac, the Dagu job run-librarian-daily-round (05:00) describes new photos and summarises new posts, takes both into the library and uploads it; since 2026-11-01 it does not pull the blog. The round declares a blog-published dispatch, but nothing sends it.",
+      "mechanism": "library.py round --only blog, on GitHub. On the Mac, the Dagu job run-librarian-daily-round (05:00) describes new photos and summarises new posts, takes both into the library and uploads it; since 2026-11-01 it does not pull the blog. Since 2026-12-03 its last step starts the GitHub round (library-round.yml), because GitHub started its own 06:17 clock 7 to 23 hours late; that clock stays as the fallback. The round declares a blog-published dispatch, but nothing sends it.",
       "trigger": {
         "type": "clock",
-        "schedule": "05:00 on the Mac (photo descriptions and summaries) and 06:17 on GitHub (the pull; 07:17 in summer)",
+        "schedule": "05:00 on the Mac (photo descriptions and summaries), which then starts the pull on GitHub; GitHub's own 06:17 clock (07:17 in summer) is the fallback",
         "cron": "17 12 * * * (UTC)",
         "tz": "America/Chicago",
         "runs_on": "mac+github-actions",
@@ -390,7 +390,7 @@
       "mechanism": "library.py round --only another, from the published site. podcast-published is declared but never sent.",
       "trigger": {
         "type": "clock",
-        "schedule": "06:17 daily (07:17 in summer)",
+        "schedule": "About 05:01 daily, started by the Mac's Dagu job run-librarian-daily-round as its last step; GitHub's own 06:17 clock (07:17 in summer) is the fallback",
         "cron": "17 12 * * * (UTC)",
         "tz": "America/Chicago",
         "runs_on": "github-actions"
@@ -411,7 +411,7 @@
       "mechanism": "library.py round --only things, from the published site. things-published is declared but never sent.",
       "trigger": {
         "type": "clock",
-        "schedule": "06:17 daily (07:17 in summer)",
+        "schedule": "About 05:01 daily, started by the Mac's Dagu job run-librarian-daily-round as its last step; GitHub's own 06:17 clock (07:17 in summer) is the fallback",
         "cron": "17 12 * * * (UTC)",
         "tz": "America/Chicago",
         "runs_on": "github-actions"
@@ -433,7 +433,7 @@
       "mechanism": "library.py round --only links reads Linking Things' published JSON (its nightly snapshot).",
       "trigger": {
         "type": "clock",
-        "schedule": "06:17 daily (07:17 in summer)",
+        "schedule": "About 05:01 daily, started by the Mac's Dagu job run-librarian-daily-round as its last step; GitHub's own 06:17 clock (07:17 in summer) is the fallback",
         "cron": "17 12 * * * (UTC)",
         "tz": "America/Chicago",
         "runs_on": "github-actions"
