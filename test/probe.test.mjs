@@ -95,6 +95,31 @@ test('Pinboard without a token is no fact, and the link receipt comes from Linki
   assert.equal(link.origin, 'links');
 });
 
+test('a post and a link the corpus build waits on read held on a Saturday, and late after it', async () => {
+  // 2026-12-05: a post from Thursday evening and a link from Thursday were in
+  // the library, but no corpus build runs from Friday until the send, and
+  // the Librarian's fact is the corpus. Both hops read late in the digest.
+  const stale = (facts) => {
+    facts.microblog.newest.post = { id: 'https://www.thingelstad.com/2026/12/03/i-got-some-very-high.html', at: '2026-12-04T01:38:11Z', url: 'https://www.thingelstad.com/2026/12/03/i-got-some-very-high.html' };
+    facts.librarian.newest.post = { id: 'blog-6083535', at: '2026-11-28T15:00:00Z' };
+    facts.links.newest.link = { id: 'link-aaaaaaaaaaaa', at: '2026-12-04T02:00:00Z', url: 'https://links.thingelstad.xyz/link/link-aaaaaaaaaaaa/' };
+    facts.librarian.newest.link = { id: 'link-60776763670f', at: '2026-12-02T12:00:00Z' };
+    return facts;
+  };
+  const saturday = await fixtureContext('2026-12-05T12:00:00Z'); // 6am Saturday in Chicago
+  let status = probe({ flows, facts: stale(await collect(saturday, systems)), now: saturday.now });
+  for (const [from, kind] of [['microblog', 'post'], ['links', 'link']]) {
+    const row = hop(status, from, 'librarian', kind);
+    assert.equal(row.status, 'held', `${from} to librarian (${kind})`);
+    assert.match(row.why, /until the send/);
+    assert.ok(row.lag_hours > row.expected_lag_hours);
+  }
+  const monday = await fixtureContext('2026-12-07T12:00:00Z');
+  status = probe({ flows, facts: stale(await collect(monday, systems)), now: monday.now });
+  assert.equal(hop(status, 'microblog', 'librarian', 'post').status, 'late');
+  assert.equal(hop(status, 'links', 'librarian', 'link').status, 'late');
+});
+
 test('the Librarian to Thingy hop is held on a Friday and measured otherwise', async () => {
   const friday = await fixtureContext('2026-10-30T20:00:00Z'); // Friday afternoon in Chicago
   let facts = await collect(friday, systems);
