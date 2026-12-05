@@ -278,7 +278,7 @@ code { font-size: 0.92em; background: var(--soft); padding: 1px 5px; border-radi
   <td>Every public bookmark, as the year shards under data/links/.<br><span class="muted">tools/nightly.sh: sync.py (posts/update, then posts/all if the stamp moved), join, enrichment, validate, commit, push. GitHub validates the release and delivers its versioned builder and canonical snapshot to S3; the single AWS publisher builds and deploys it.</span></td>
   <td>clock, 00:30 daily<br><span class="muted">mac · Dagu build-linking-things-nightly</span></td>
   <td class="num">28 h</td>
-  <td>links_stats last_saved is after the bookmark's save time; data/sync.json updated matches Pinboard's posts/update.</td>
+  <td>/sync-fact.json links.last_saved is after the bookmark's save time; data/sync.json updated matches Pinboard's posts/update.</td>
   <td><span class="pill pill--ok">ok</span><br><span class="muted">The run took about three hours on 2026-10-26 (Wayback lookups). A link saved at 01:00 waits until the next night's run, then the run time: about 28 hours at worst. Arrival reporting contract (sync plan step 4): source links, detail-type received, detail { system, kind, id, at, url, via } on thingelstad-publishing. It observes this hop; it does not trigger or repair it. The destination sender and its scoped permission wait for step 5; none is enabled by this note. Step 5 Linking Things receipt contract: the public build publishes only its imported change stamp and newest joined issue id/time in sync-fact.json. The deploy compares a known earlier public fact with the tested build and a verified public readback, then source links reports received via site-deploy. A local join or stats write alone is not arrival; unknown baselines, unchanged facts and regressions report nothing. The AWS publisher now owns this receipt sender and the separate public bookmark subscriber (hop 23). The nightly full snapshot and WT354 issue join remain in place.</span></td>
 </tr>
 <tr id="hop-6" class="status--ok">
@@ -287,7 +287,7 @@ code { font-size: 0.92em; background: var(--soft); padding: 1px 5px; border-radi
   <td>Which issue carried each link (the /issues/&lt;n&gt;/ pages and wt: search).<br><span class="muted">Inside tools/nightly.sh, join_issues.py fetches Weekly public refs/heads/main into an isolated temporary repository, resolves its full revision once and exports apps/site/archive from that immutable tree. It never reads or switches an active Weekly checkout. Existing main CI delivers the canonical source package to the single AWS publisher, which publishes the generated associations.</span></td>
   <td>clock, 00:30 daily, inside hop 5<br><span class="muted">mac · Dagu build-linking-things-nightly</span></td>
   <td class="num">28 h</td>
-  <td>The expected issue is present in public issues.json and /issues/&lt;n&gt;/; its saved-link records and wt:&lt;n&gt; search carry the associations. links_stats and sync-fact.json report the joined issue. A destination received event follows verified public readback; Sync then observes the handoff as fresh.</td>
+  <td>The expected issue is present in public issues.json and /issues/&lt;n&gt;/; its saved-link records and wt:&lt;n&gt; search carry the associations. sync-fact.json reports the joined issue. A destination received event follows verified public readback; Sync then observes the handoff as fresh.</td>
   <td><span class="pill pill--ok">ok</span><br><span class="muted">Gap recorded on 2026-10-26: WT354 was published on 2026-10-24, the nightly join ran successfully, and Linking Things still reported 353 because its local Weekly checkout was on a feature branch without 354.md. Jamie lifted the worked-example hold on 2026-10-28: &quot;the hold repair was to use it as a test which we are now ready to do...&quot;. Links PR #32 fixed the default source path and restored only WT354 and its 23 associations; all 354 prior issue entries and bookmark fields were preserved. The bounded repair used Weekly revision 8495f487cdeba183014b30fbf85579363139ef08 and Links main 139ff5989ac5e452c04aeec94899f2ee42572899, released by existing CI run 40695212976. Public issue/search and all 23 record twins passed readback. Links reported received via site-deploy at 2026-10-28T13:25:56Z; Sync observed source/target 354 and fresh at 2026-10-28T13:25:57Z. The full-mirror stamp was unchanged. This was the approved manual bounded test; the next natural 00:30 US Central nightly remains separate acceptance. Source failures leave the derived join unchanged. The guarded bus-join workflow remains off; no subscriber, credential or grant was enabled.</span></td>
 </tr>
 <tr id="hop-7" class="status--ok">
@@ -546,7 +546,7 @@ code { font-size: 0.92em; background: var(--soft); padding: 1px 5px; border-radi
   <td>Freshness of the corpus.</td>
 </tr>
 <tr>
-  <td><strong>CloudWatch alarms (Thingy, Librarian API, Linking Things MCP)</strong><br><span class="muted">AWS, into the projects-ops-alerts queue the Operator drains at 06:30</span></td>
+  <td><strong>CloudWatch alarms (Thingy, Librarian API)</strong><br><span class="muted">AWS, into the projects-ops-alerts queue the Operator drains at 06:30</span></td>
   <td class="num"><a href="#hop-16">16</a>, <a href="#hop-18">18</a></td>
   <td>5xx rates, auth bursts, throttling, dead letters, the subscribe path.</td>
   <td>Whether the data is current. No alarm anywhere measures lag.</td>
@@ -643,7 +643,7 @@ code { font-size: 0.92em; background: var(--soft); padding: 1px 5px; border-radi
 </tr>
 <tr>
   <td><strong><a href="https://links.thingelstad.xyz/">Linking Things</a></strong><br><span class="muted">site · mac+github-actions · jthingelstad/links.thingelstad.xyz</span></td>
-  <td>/links.json and /issues.json; links_stats (MCP) gives last_saved and latest_issue; data/sync.json holds Pinboard's stamp and the fetch time.</td>
+  <td>/links.json and /issues.json; /sync-fact.json gives the newest save (links.last_saved), the count and latest issue (since 2026-12-05; the retired Linking Things MCP's links_stats before); data/sync.json holds Pinboard's stamp and the fetch time.</td>
   <td>Every public link since 2005, built from a nightly commit.</td>
 </tr>
 <tr>
