@@ -23,7 +23,7 @@ export const URLS = {
   weeklyPodcast: 'https://weekly.thingelstad.com/podcast.xml',
   blogFeed: 'https://www.thingelstad.com/feed.json',
   anotherPodcast: 'https://another.thingelstad.com/podcast.xml',
-  linksMcp: 'https://links.thingelstad.xyz/mcp',
+  linksFact: 'https://links.thingelstad.xyz/sync-fact.json',
   linksSync: 'https://raw.githubusercontent.com/jthingelstad/links.thingelstad.xyz/main/data/sync.json',
   xyzActivity: 'https://thingelstad.xyz/activity.xml',
   pinboardUpdate: 'https://api.pinboard.in/v1/posts/update?format=json',
@@ -102,18 +102,21 @@ export function parseBlogPosts(feed) {
   return (feed.items ?? []).filter((i)=>typeof i.url==='string' && instant(i.date_published)).map(blogItem);
 }
 
-/** The links_stats tool's result from the Linking Things MCP (JSON-RPC). */
-export function parseLinksStats(body) {
-  const rpc = typeof body === 'string' ? JSON.parse(body) : body;
-  const text = rpc.result?.content?.find((c) => c.type === 'text')?.text;
-  if (!text) throw new Error(`links_stats gave no text content: ${JSON.stringify(rpc).slice(0, 200)}`);
-  const stats = JSON.parse(text);
-  const t = stats.totals ?? {};
+/**
+ * Linking Things' /sync-fact.json: the newest joined issue and, under `links`,
+ * the public link count, the newest save and the build time of /links.json.
+ * Read here since 2026-12-05 in place of the MCP's links_stats, so the probe
+ * no longer starts the MCP function.
+ */
+export function parseLinksFact(body) {
+  const fact = typeof body === 'string' ? JSON.parse(body) : body;
+  const links = fact?.links;
+  if (!links || typeof links !== 'object') throw new Error('sync-fact.json has no links facts');
   return {
-    last_saved: instant(t.last_saved),
-    latest_issue: t.latest_issue == null ? null : String(t.latest_issue),
-    links: t.links,
-    generated: instant(stats.generated),
+    last_saved: instant(links.last_saved),
+    latest_issue: fact.issue?.id == null ? null : String(fact.issue.id),
+    links: links.count,
+    generated: instant(links.generated),
   };
 }
 
@@ -240,11 +243,7 @@ const READERS = {
 
   async links(ctx, facts) {
     const [stats, sync] = await Promise.all([
-      text(ctx, URLS.linksMcp, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
-        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'links_stats', arguments: { limit: 1 } } }),
-      }).then(parseLinksStats),
+      text(ctx, URLS.linksFact).then(parseLinksFact),
       text(ctx, URLS.linksSync).then(parseLinksSync),
     ]);
     const newest = {};

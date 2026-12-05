@@ -137,7 +137,7 @@ Check with that header: `curl -sI -H 'Origin: https://thingelstad.xyz' -H
 ## Layout
 
 - `src/facts.mjs` — one reader per system, reading only what the system
-  already publishes (feeds, the Linking Things MCP, S3 object times). Parsers
+  already publishes (feeds, Linking Things' `/sync-fact.json`, S3 object times). Parsers
   are pure and tested on `test/fixtures/`. A system with no reader is
   "no fact yet" on the page; adding the fact is a change in that system.
   The Librarian's fact is the metadata each corpus object carries

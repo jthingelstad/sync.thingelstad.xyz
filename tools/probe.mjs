@@ -45,7 +45,7 @@ export async function fixtureContext(now = '2026-10-26T22:00:00Z', { publisher =
     [URLS.weeklyPodcast]: () => read('weekly-podcast.xml'),
     [URLS.blogFeed]: () => read('blog-feed.json'),
     [URLS.anotherPodcast]: () => read('another-podcast.xml'),
-    [URLS.linksMcp]: () => read('links-stats.jsonrpc'),
+    [URLS.linksFact]: () => read('links-fact.json'),
     [URLS.linksSync]: () => read('links-sync.json'),
     [LIBRARIAN_HEALTH]: () =>
       Promise.resolve(
