@@ -1,7 +1,7 @@
 {
   "$comment": "The data flows between Jamie's systems: every hop content takes, who owns each field, and what watches each hop today. This file is the contract; shared/flows.html is rendered from it by `node shared/build-flows.mjs`. A hop is a row here before it is code anywhere. Times are America/Chicago unless a cron says otherwise.",
   "version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "kinds": {
     "issue": "a Weekly Thing issue",
     "post": "a blog post on www.thingelstad.com",
@@ -377,6 +377,7 @@
       "expected_lag_hours": 26,
       "verify": "latest_content source_kind blog lists the post; the library's blog fingerprint moved.",
       "status": "ok",
+      "hold": "From Friday 00:00 until the send (Friday and Saturday, US Central) no automatic build changes the blog corpus, and Sync reads what the Librarian holds from that corpus; the round still pulls posts into the library. Read 'held', not 'late'.",
       "notes": "Two runners for one round means two answers to 'when did it last run'. blog-published, podcast-published and things-published are declared in library-round.yml and sent by no one (checked 2026-10-26). Arrival reporting contract (sync plan step 4): source librarian, detail-type received, detail { system, kind, id, at, url, via } on thingelstad-publishing. It observes this hop; it does not trigger or repair it. The destination sender and its scoped permission wait for step 5; none is enabled by this note. Sync plan step 6: the sync probe observes the public JSON feed and announces a newly observed post as source microblog, detail-type published, kind post, website leg, on thingelstad-publishing. Existing posts establish a baseline; retries do not manufacture another send. A post journey advances when the bus event is consumed. The captured public feed has tags but no independent numeric Micropub uid or modification time: authenticated q=source stays behind that explicit reader TODO. Hop 19 stays no-fact until an independent source identity and Library Agent write receipt can support a stored/rendered comparison; a destination-only witness never makes it fresh or late. Step 5 sender contract: the library round snapshots public source identities before pulling, and reports only a newly held newest identity after the conditional library.db upload succeeds. Source librarian, received, via library-round; metadata edits and unknown baselines are not new arrivals. The proposed sender is off until its PR, the bus grant and the administrator-owned OIDC boundary change are reviewed and activated. No boundary is bypassed."
     },
     {
@@ -441,6 +442,7 @@
       "expected_lag_hours": 24,
       "verify": "latest_content source_kind link lists the link.",
       "status": "ok",
+      "hold": "From Friday 00:00 until the send (Friday and Saturday, US Central) no automatic build changes the links corpus, and Sync reads what the Librarian holds from that corpus; the round still pulls links into the library. Read 'held', not 'late'.",
       "notes": "Stacks on hop 5: a link saved at 01:00 reaches the Librarian the morning after next, about 52 hours at worst. Arrival reporting contract (sync plan step 4): source librarian, detail-type received, detail { system, kind, id, at, url, via } on thingelstad-publishing. It observes this hop; it does not trigger or repair it. The destination sender and its scoped permission wait for step 5; none is enabled by this note. Step 5 sender contract: the library round snapshots public source identities before pulling, and reports only a newly held newest identity after the conditional library.db upload succeeds. Source librarian, received, via library-round; metadata edits and unknown baselines are not new arrivals. The proposed sender is off until its PR, the bus grant and the administrator-owned OIDC boundary change are reviewed and activated. No boundary is bypassed. Step 5 Linking Things receipt contract: the public build publishes only its imported change stamp and newest joined issue id/time in sync-fact.json. The deploy compares a known earlier public fact with the tested build and a verified public readback, then source links reports received via site-deploy. A local join or stats write alone is not arrival; unknown baselines, unchanged facts and regressions report nothing. This sender is proposed off, and does not fix the WT354 join or enable a subscriber."
     },
     {
