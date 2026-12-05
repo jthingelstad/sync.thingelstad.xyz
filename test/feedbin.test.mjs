@@ -18,13 +18,13 @@ const present = (url) => ({ url, saved_at: '2026-10-01T12:00:00Z', shared: 'no' 
 
 test('Linking Things independently proves the exact starred article and distinguishes absence from failure', async () => {
   const xml = await fixture();
-  const stats = await fs.readFile(new URL('./fixtures/links-stats.jsonrpc', import.meta.url), 'utf8');
+  const stats = await fs.readFile(new URL('./fixtures/links-fact.json', import.meta.url), 'utf8');
   const sync = await fs.readFile(new URL('./fixtures/links-sync.json', import.meta.url), 'utf8');
   for (const mode of ['present', 'absent', 'failed', 'different']) {
     const facts = await collect({ now, env: { FEEDBIN_CONFIG: JSON.stringify(config) }, s3Get: async () => null,
       fetch: async (url) => {
         if (url === config.url) return { ok: true, text: async () => xml };
-        if (url.endsWith('/mcp')) return { ok: true, text: async () => stats };
+        if (url.endsWith('/sync-fact.json')) return { ok: true, text: async () => stats };
         if (url.includes('raw.githubusercontent')) return { ok: true, text: async () => sync };
         if (mode === 'absent') return { ok: false, status: 404 };
         if (mode === 'failed') throw new Error('unavailable');

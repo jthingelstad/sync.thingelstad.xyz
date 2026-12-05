@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { test } from 'node:test';
-import { collect, parseActivity, parseBlogFeed, parseCorpusFact, parseLibrarianHealth, parseLinksStats, parseLinksSync, parseOgImage, parsePodcast, parseWeeklyFeed, readerFailure } from '../src/facts.mjs';
+import { collect, parseActivity, parseBlogFeed, parseCorpusFact, parseLibrarianHealth, parseLinksFact, parseLinksSync, parseOgImage, parsePodcast, parseWeeklyFeed, readerFailure } from '../src/facts.mjs';
 import { flows } from '../src/flows.mjs';
 import { renderPage } from '../src/page.mjs';
 import { probe } from '../src/probe.mjs';
@@ -50,10 +50,13 @@ test('the blog feed names the newest post by URL', async () => {
   assert.match(post.at, /Z$/);
 });
 
-test('links_stats and sync.json give the link stamp and the latest issue', async () => {
-  const stats = parseLinksStats(await fixture('links-stats.jsonrpc'));
+test('sync-fact.json and sync.json give the link stamp and the latest issue', async () => {
+  const stats = parseLinksFact(await fixture('links-fact.json'));
   assert.equal(stats.latest_issue, '353');
-  assert.match(stats.last_saved, /Z$/);
+  assert.equal(stats.last_saved, '2026-10-26T02:21:57Z');
+  assert.equal(stats.links, 16534);
+  assert.match(stats.generated, /Z$/);
+  assert.throws(() => parseLinksFact({ version: 1, issue: { id: '353' } }), /no links facts/);
   const sync = parseLinksSync(await fixture('links-sync.json'));
   assert.match(sync.pinboard_stamp, /Z$/);
   assert.match(sync.fetched_at, /Z$/);

@@ -80,7 +80,7 @@ send. Add `test/scenarios/<name>/` sets (facts, journeys, a fixed clock) for
 at least: a quiet Tuesday (everything fresh); a send in progress (WT355 with
 the website and Buttondown legs out, the podcast and archive legs not yet);
 the hour after a send (every leg out, Thingy's build still behind); a late
-hop (hop 6, WT354); a reader down (Linking Things MCP failing); a Friday
+hop (hop 6, WT354); a reader down (Linking Things' facts failing to load); a Friday
 hold. `npm run probe:fixtures -- --scenario <name>` renders each into
 `.build/site/<name>/`; `npm run preview` renders them all and prints the
 paths. Snapshot tests pin the map labels and the journey text per scenario,
